@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><%= seo[0] %></title>
+<meta name="description" content="<%= seo[1] %>">
+<meta name="robots" content="<%= noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large' %>">
+<meta name="theme-color" content="#ff6a1f">
+<meta name="author" content="Wassla"><meta name="application-name" content="Wassla"><meta name="apple-mobile-web-app-title" content="Wassla">
+<meta name="geo.region" content="DZ"><meta name="geo.placename" content="Sidi Bel Abbès, Oran">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<% if(page===''){ %><link rel="preload" as="image" href="/img/hero.webp" fetchpriority="high">
+<% } %>
+<% if(!noindex){ %><link rel="canonical" href="<%= canon %>">
+<% alternates.forEach(function(a){ %><link rel="alternate" hreflang="<%= a.l %>" href="<%= a.href %>">
+<% }) %><link rel="alternate" hreflang="x-default" href="<%= alternates[0].href %>"><% } %>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Wassla">
+<meta property="og:title" content="<%= seo[0] %>"><meta property="og:description" content="<%= seo[1] %>">
+<meta property="og:url" content="<%= canon %>"><meta property="og:locale" content="<%= loc %>">
+<% otherLocs.forEach(function(o){ %><meta property="og:locale:alternate" content="<%= o %>">
+<% }) %><meta property="og:image" content="<%= SITE %>/img/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="<%= ogAlt %>">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<%= seo[0] %>"><meta name="twitter:description" content="<%= seo[1] %>"><meta name="twitter:image" content="<%= SITE %>/img/og.jpg"><meta name="twitter:image:alt" content="<%= ogAlt %>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff6a1f'/%3E%3Ctext x='50' y='68' font-size='58' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=<%= ver %>">
+<script type="application/ld+json"><%- JSON.stringify(ld).replace(/</g,'\\u003c') %></script>
+</head>
+<body>
