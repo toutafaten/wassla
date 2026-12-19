@@ -107,7 +107,7 @@ html[dir=rtl] .tile:hover{transform:translateX(-5px)}
 .svc>div:hover{transform:translateY(-9px);box-shadow:0 24px 50px rgba(160,74,19,.16);border-color:#ffd1b3}
 .svc-ico{display:grid;place-items:center;width:46px;height:46px;margin:6px;border-radius:15px;background:linear-gradient(135deg,#fff0e3,#ffe1cd);color:var(--or-deep)}
 .svc-ico svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.svc img{border-radius:20px;width:100%;height:274px;object-fit:cover;object-position:top center;margin:12px 0 18px;background:#ff6a1f;transition:transform .35s}
+.svc img{display:block;border-radius:20px;width:100%;height:auto;aspect-ratio:1/1;margin:12px 0 18px;transition:transform .35s}
 .svc>div:hover img{transform:scale(1.025)}
 .svc h3{margin:0 0 6px;font-size:1.22rem;letter-spacing:-.02em;overflow-wrap:break-word}
 .svc p{margin:0;color:var(--mute);font-size:.93rem;line-height:1.6;overflow-wrap:break-word}
@@ -261,7 +261,6 @@ details a{color:var(--or-deep);font-weight:800}
 }
 @media(max-width:520px){
   .svc{grid-template-columns:1fr}
-  .svc img{height:300px}
   .chk{grid-template-columns:1fr}
   .btn{width:100%}
   .act .btn,.cta .btn,.mobile-cta .btn{width:auto}
@@ -472,3 +471,63 @@ html[lang=ar] .ab-dark h2{letter-spacing:0}
 .hx-chip.c1{top:44%}
 @media(max-width:900px){.hx-chip.c1{top:150px}}
 @media(max-width:900px){.hx-chip.c1{display:none}}
+
+/* 4 services */
+.four .w{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding-block:22px;margin-top:26px}
+.four-t{display:flex;align-items:center;gap:14px;margin:0;padding-inline:14px}
+.four .trust-num{font-size:5rem;min-width:.7em;animation:fourbeat 2.8s ease-in-out infinite}
+.four-l{font-weight:800;font-size:1.1rem;max-width:9em;line-height:1.3}
+.four-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.four-list li{animation:fourin .7s cubic-bezier(.2,.9,.3,1.4) calc(var(--i)*.12s) both}
+.four-list a{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 6px;border-radius:20px;background:var(--soft);color:var(--ink);font-weight:800;font-size:.9rem;text-decoration:none;animation:fourwave 6s ease-in-out calc(var(--i)*1.5s) infinite;transition:translate .25s}
+.four-list a:hover,.four-list a:focus-visible{translate:0 -6px}
+.four-list svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@keyframes fourin{from{opacity:0;transform:translateY(24px) scale(.7)}}
+@keyframes fourbeat{50%{transform:scale(1.09)}}
+@keyframes fourwave{0%,30%,100%{background:var(--soft);color:var(--ink);transform:none;box-shadow:none}10%,20%{background:#ff6a1f;color:#fff;transform:translateY(-5px);box-shadow:0 14px 28px rgba(255,106,31,.4)}}
+@media(max-width:820px){.four .w{grid-template-columns:1fr;gap:14px}.four-t{justify-content:center}}
+@media(max-width:520px){.four-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* octopus */
+.abt-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.abt-tiles .tile{margin:0}
+.pulpo{position:relative;display:grid;place-items:center;isolation:isolate}
+.pulpo::before{content:"";position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,140,40,.45),rgba(255,106,31,.12) 52%,transparent 70%);z-index:-2;animation:pglow 3.6s ease-in-out infinite alternate}
+.pulpo-ring{position:absolute;width:82%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,106,31,.45);z-index:-1;animation:pring 4s ease-out infinite}
+.pulpo-ring+.pulpo-ring{animation-delay:2s}
+.pulpo-btn{width:100%;max-width:520px;padding:0;border:0;background:none;cursor:pointer;animation:pswim 5s ease-in-out infinite}
+.pulpo-btn img{display:block;width:100%;height:auto;transform-origin:50% 40%;filter:drop-shadow(0 28px 30px rgba(190,60,0,.3));animation:psquash 2.5s ease-in-out infinite}
+.pulpo-btn:hover img,.pulpo-btn:active img,.pulpo-btn:focus-visible img{animation:pjelly .9s ease}
+.pulpo-b{position:absolute;bottom:8%;width:14px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,#ffb073 45%,#ff6a1f);opacity:0;pointer-events:none;animation:pbub 5s ease-in infinite}
+.pulpo-b:nth-of-type(3){inset-inline-start:6%}
+.pulpo-b:nth-of-type(4){inset-inline-start:24%;width:9px;animation-delay:1.3s}
+.pulpo-b:nth-of-type(5){inset-inline-start:68%;width:20px;animation-delay:2.2s}
+.pulpo-b:nth-of-type(6){inset-inline-start:88%;width:11px;animation-delay:.7s}
+.pulpo-b:nth-of-type(7){inset-inline-start:96%;width:16px;animation-delay:3.4s}
+@keyframes pswim{0%,100%{transform:translateY(8px) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+@keyframes psquash{50%{transform:scale(1.035,.975)}}
+@keyframes pjelly{25%{transform:scale(1.14,.88)}45%{transform:scale(.9,1.12) rotate(-6deg)}65%{transform:scale(1.07,.95) rotate(5deg)}85%{transform:scale(.98,1.02)}}
+@keyframes pglow{to{transform:scale(1.14);opacity:.65}}
+@keyframes pring{from{transform:scale(.6);opacity:1}to{transform:scale(1.18);opacity:0}}
+@keyframes pbub{15%{opacity:.9}100%{transform:translateY(-420px) scale(1.3);opacity:0}}
+@media(max-width:820px){.abt-tiles{grid-template-columns:1fr}.pulpo-btn{max-width:380px}}
+
+/* offices */
+.office{position:relative;flex-direction:row;align-items:flex-start;gap:18px;padding:24px}
+.office-pin{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--or2),var(--or));color:#fff}
+.office-pin svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.office:hover .office-pin svg{animation:pinhop .6s ease}
+.office-body{padding:0;min-width:0}
+.office-link{color:inherit;text-decoration:none}
+.office-link::after{content:"";position:absolute;inset:0;border-radius:24px}
+.office-go{color:var(--or-deep);font-weight:800;font-size:.92rem}
+.office-tel{position:relative;z-index:1;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;color:var(--mute);font-weight:700;text-decoration:none}
+.office-tel svg{width:16px;height:16px}
+@keyframes pinhop{40%{transform:translateY(-9px)}}
+@media(max-width:420px){.office{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.four .trust-num,.four-list li,.four-list a,.pulpo::before,.pulpo-ring,.pulpo-btn,.pulpo-btn img,.pulpo-b,.office-pin svg{animation:none!important}}
+
+/* images livreur / restaurant dans les panneaux (même taille) */
+.pan img.pan-photo{display:block;margin:36px auto 0;width:min(300px,80%);height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 20%;border-radius:28px 28px 0 0;box-shadow:0 -2px 34px rgba(160,74,19,.12)}
+.pan img.pan-photo.r{object-position:50% 62%}
+bdi[dir=ltr]{unicode-bidi:isolate}
