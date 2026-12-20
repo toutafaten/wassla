@@ -40,7 +40,13 @@
 <div class="tile"><h3><span class="fr">Prix clair</span><span class="ar">سعر واضح</span><span class="en">Clear pricing</span></h3><p><span class="fr">Le prix s’affiche avant que vous confirmiez.</span><span class="ar">يظهر السعر قبل أن تؤكّد طلبك.</span><span class="en">The price is shown before you confirm.</span></p></div>
 <div class="tile"><h3><span class="fr">Suivi en direct</span><span class="ar">تتبّع مباشر</span><span class="en">Live tracking</span></h3><p><span class="fr">Suivez le livreur sur la carte et discutez avec lui.</span><span class="ar">تابع الموصّل على الخريطة وتواصل معه.</span><span class="en">Follow the courier on the map and chat with them.</span></p></div>
 <div class="tile"><h3><span class="fr">Pour tous</span><span class="ar">للجميع</span><span class="en">For everyone</span></h3><p><span class="fr">Clients, livreurs et restaurants partenaires y trouvent leur place.</span><span class="ar">للزبائن والموصّلين والمطاعم الشريكة.</span><span class="en">Customers, couriers and partner restaurants all have their place.</span></p></div>
-</div></div></section>
+</div>
+<div class="abt-mv">
+<div class="tile"><h3><span class="fr">Notre mission</span><span class="ar">مهمتنا</span><span class="en">Our mission</span></h3><p><span class="fr">Rendre le quotidien plus simple, plus rapide et plus pratique en reliant les gens aux services dont ils ont besoin via une seule plateforme fiable. Que ce soit pour vous conduire à destination, livrer vos repas préférés, apporter vos courses à votre porte ou envoyer des colis, nous nous engageons à rendre chaque trajet et chaque livraison simple, sûr et fluide.</span><span class="ar">مهمتنا هي تسهيل الحياة اليومية وجعلها أسرع وأكثر راحة من خلال ربط الناس بالخدمات التي يحتاجونها عبر منصة واحدة موثوقة. سواء كان الأمر إيصالك إلى وجهتك، أو توصيل وجباتك المفضلة، أو إيصال مشترياتك إلى باب بيتك، أو إرسال الطرود، فنحن ملتزمون بجعل كل رحلة وكل توصيلة بسيطة وآمنة وسلسة.</span><span class="en">Our mission is to make everyday life easier, faster, and more convenient by connecting people with the services they need through one reliable platform. Whether it’s getting you to your destination, delivering your favorite meals, bringing groceries to your doorstep, or sending parcels, we are committed to making every journey and every delivery simple, safe, and seamless.</span></p></div>
+<div class="tile"><h3><span class="fr">Notre vision</span><span class="ar">رؤيتنا</span><span class="en">Our vision</span></h3><p><span class="fr">Devenir l’une des principales plateformes multiservices d’Algérie, en transformant la façon dont les gens se déplacent, achètent, mangent et envoient.</span><span class="ar">أن نصبح إحدى المنصات الرائدة متعددة الخدمات في الجزائر، ونغيّر الطريقة التي يتنقّل بها الناس ويتسوّقون ويأكلون ويرسلون.</span><span class="en">To become one of Algeria’s leading multi-service platforms, transforming the way people move, shop, eat, and send.</span></p></div>
+</div>
+<p class="ceo"><b><span class="fr">PDG</span><span class="ar">المدير العام</span><span class="en">CEO</span></b> <span>Husam Qabas</span></p>
+</div></section>
 <section id="services"><div class="w">
 <span class="kicker"><span class="fr">Nos services</span><span class="ar">خدماتنا</span><span class="en">Our services</span></span><h2><span class="fr">Un service pour chaque besoin</span><span class="ar">خدمة لكل حاجة</span><span class="en">A service for every need</span></h2>
 <div class="svc">
@@ -84,6 +90,20 @@
 <img class="s pan-photo r" src="/img/img-restaurant.webp" alt="<%= t('Livreur Wassla au comptoir d’un restaurant partenaire','موصّل وصلة عند كاونتر مطعم شريك','Wassla courier at a partner restaurant counter') %>" loading="lazy" width="462" height="1000">
 </div>
 </div></div></section>
+
+<section id="avis" class="rev"><div class="w">
+<div class="rev-head"><div>
+<span class="kicker"><span class="fr">Avis clients</span><span class="ar">آراء الزبائن</span><span class="en">Customer reviews</span></span>
+<h2><span class="fr">Ce que disent nos clients</span><span class="ar">ماذا يقول زبائننا</span><span class="en">What our customers say</span></h2></div>
+<div class="rev-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b><span class="fr">Avis Google Maps</span><span class="ar">تقييمات Google Maps</span><span class="en">Google Maps reviews</span></b><i aria-hidden="true">★★★★★</i></span></div></div>
+<div class="rev-grid">
+<% reviews.forEach(function(r){ var as=r.s==='appstore', n=Math.max(1,Math.min(5,r.r||5)); %><figure class="rev-card">
+<div class="rev-top"><span class="rev-av" aria-hidden="true"><%= r.n.charAt(0).toUpperCase() %></span><figcaption><%= r.n %><small><% if(as){ %><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m9 15 4.5-7M12 15l-4-6.5M8 12.5h8"/></svg>App Store<% } else { %><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Google Maps<% } %></small></figcaption></div>
+<div class="rev-stars" role="img" aria-label="<%= n %>/5"><%= "★".repeat(n) %></div>
+<% if(r.t){ %><blockquote lang="fr"><%= r.t %></blockquote><% } %>
+</figure>
+<% }) %></div>
+</div></section>
 
 <section id="bureaux" class="off-sec"><div class="w">
 <span class="kicker"><span class="fr">Près de vous</span><span class="ar">قريبون منك</span><span class="en">Close to you</span></span>

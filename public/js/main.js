@@ -17,7 +17,7 @@ if(a){a.insertAdjacentHTML('afterend','<div class="chips" aria-hidden="true">'+[
 var ch=document.querySelectorAll('.chip'),i=0;function tick(){ch.forEach(function(c,k){c.classList.toggle('on',k===i)});i=(i+1)%ch.length}
 tick();if(!rm)setInterval(tick,1800)}
 if(!rm&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-document.querySelectorAll('.hero h1,.hero p,.hero .acts,.chk li,main h2,.lead,.svc>div,.steps li,.pan,.tile,.ben li,.gal img,details,.office,.tl-i,.ab-fan,.ab-dark p,.why-card').forEach(function(el){if(el.closest('.hx'))return;var p=el.parentElement,idx=Array.prototype.indexOf.call(p.children,el);el.style.setProperty('--d',Math.min(idx,5)*.08+'s');el.classList.add('rv');io.observe(el)})}})();
+document.querySelectorAll('.hero h1,.hero p,.hero .acts,.chk li,main h2,.lead,.svc>div,.steps li,.pan,.tile,.ben li,.gal img,details,.office,.tl-i,.ab-fan,.ab-dark p,.why-card,.rev-card').forEach(function(el){if(el.closest('.hx'))return;var p=el.parentElement,idx=Array.prototype.indexOf.call(p.children,el);el.style.setProperty('--d',Math.min(idx,5)*.08+'s');el.classList.add('rv');io.observe(el)})}})();
 
 (function(){var r=document.querySelector('.hx');if(!r)return;
 var tabs=[].slice.call(r.querySelectorAll('[role=tab]')),ps=r.querySelectorAll('.hx-panel'),sh=r.querySelectorAll('.hx-shot'),i=0,t=null;

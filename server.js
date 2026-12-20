@@ -3,6 +3,7 @@ const fs = require('fs');
 const compression = require('compression');
 const path = require('path');
 const { langs, pages, seo, faq, crumbs, ogAlt, services } = require('./data/seo');
+const reviews = require('./data/reviews');
 const pkg = require('./package.json');
 
 const SITE = (process.env.SITE_URL || 'https://wassla-delivery.com').replace(/\/$/, '');
@@ -53,7 +54,7 @@ function locals(l, p, extra = {}) {
   if (p === 'aide' && faq[l]) graph.push({ '@type': 'FAQPage', '@id': canon + '#faq', inLanguage: l, mainEntity: faq[l].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   return Object.assign({
     lang: l, dir: L.dir, loc: L.loc, SITE, ver: pkg.version + '-' + ASSET_V, noindex: false,
-    page: p, seo: sp[l],
+    page: p, seo: sp[l], reviews,
     ogAlt: ogAlt[l],
     otherLocs: Object.keys(langs).filter(k => k !== l).map(k => langs[k].loc),
     canon,
